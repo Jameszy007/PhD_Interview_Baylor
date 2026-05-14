@@ -1,0 +1,267 @@
+Data shape: (7266, 33)
+Columns:
+['RAW_ID', 'UNIQUEID', 'PROTOCOL', 'VISIT', 'THERAPY_STATUS', 'THERAPY', 'THERCODE', 'THERAPY1', 'THERCOD1', 'THERAPY2', 'THERCOD2', 'THERPHAS', 'AGE', 'ORIGIN', 'GENDER', 'GEOCODE', 'HAMD01', 'HAMD02', 'HAMD03', 'HAMD04', 'HAMD05', 'HAMD06', 'HAMD07', 'HAMD08', 'HAMD09', 'HAMD10', 'HAMD11', 'HAMD12', 'HAMD13', 'HAMD14', 'HAMD15', 'HAMD16', 'HAMD17']
+
+Outcome y summary:
+count    7266.000000
+mean       27.884668
+std         5.541750
+min        17.000000
+25%        23.000000
+50%        28.000000
+75%        32.000000
+max        42.000000
+Name: y, dtype: float64
+
+Numeric columns: ['VISIT', 'AGE', 'THERCODE', 'THERCOD1', 'THERCOD2', 'THERPHAS']
+Categorical columns: ['PROTOCOL', 'THERAPY_STATUS', 'THERAPY1', 'THERAPY2', 'ORIGIN', 'GENDER', 'GEOCODE']
+Treatment column: THERAPY
+
+Split sizes:
+Train rows: 5090 Train patients: 585
+Val rows: 1086 Val patients: 125
+Test rows: 1090 Test patients: 126
+Patient-level leakage check passed.
+
+Categorical cardinalities:
+PROTOCOL 3
+THERAPY_STATUS 2
+THERAPY1 4
+THERAPY2 4
+ORIGIN 7
+GENDER 3
+GEOCODE 10
+
+Treatment mapping:
+{'D60-120': 0, 'DLX60QD': 1, 'V150-225': 2, 'V75-225': 3, 'VLX150QD': 4, 'VLX75QD': 5}
+Number of treatments: 6
+
+One batch check:
+x_num shape: torch.Size([128, 6])
+x_cat shape: torch.Size([128, 7])
+treatment shape: torch.Size([128])
+y shape: torch.Size([128])
+First y values: tensor([32., 34., 24., 22., 23.])
+
+Using device: cuda
+
+Model forward check:
+S shape: torch.Size([128, 64])
+C shape: torch.Size([128, 64])
+treatment_logits shape: torch.Size([128, 6])
+y_hat shape: torch.Size([128])
+ite_pred shape: torch.Size([128, 6])
+Epoch 001 | Train Loss: 788.3437 | Train Y Loss: 788.1505 | Train Prop Loss: 1.7810 | Train Stable Loss: 0.0802 | Train Balance Loss: 0.0313 | Train Reg Loss: 6.7259 | Val RMSE: 27.4225 | Val MAE: 27.0322 | Val Prop Acc: 0.1842
+Epoch 002 | Train Loss: 712.9356 | Train Y Loss: 712.7352 | Train Prop Loss: 1.7574 | Train Stable Loss: 0.0779 | Train Balance Loss: 0.0409 | Train Reg Loss: 16.4183 | Val RMSE: 25.7783 | Val MAE: 25.4181 | Val Prop Acc: 0.1952
+Epoch 003 | Train Loss: 630.6684 | Train Y Loss: 630.4567 | Train Prop Loss: 1.7562 | Train Stable Loss: 0.0848 | Train Balance Loss: 0.0489 | Train Reg Loss: 27.0874 | Val RMSE: 24.1610 | Val MAE: 23.7778 | Val Prop Acc: 0.1980
+Epoch 004 | Train Loss: 539.1960 | Train Y Loss: 538.9704 | Train Prop Loss: 1.7564 | Train Stable Loss: 0.1055 | Train Balance Loss: 0.0532 | Train Reg Loss: 38.8727 | Val RMSE: 22.2005 | Val MAE: 21.7802 | Val Prop Acc: 0.1980
+Epoch 005 | Train Loss: 442.1466 | Train Y Loss: 441.9157 | Train Prop Loss: 1.7582 | Train Stable Loss: 0.1083 | Train Balance Loss: 0.0644 | Train Reg Loss: 43.5473 | Val RMSE: 19.3542 | Val MAE: 18.8577 | Val Prop Acc: 0.1924
+Epoch 006 | Train Loss: 345.7768 | Train Y Loss: 345.5434 | Train Prop Loss: 1.7537 | Train Stable Loss: 0.1113 | Train Balance Loss: 0.0643 | Train Reg Loss: 46.2545 | Val RMSE: 17.2609 | Val MAE: 16.7052 | Val Prop Acc: 0.2164
+Epoch 007 | Train Loss: 256.4147 | Train Y Loss: 256.1822 | Train Prop Loss: 1.7484 | Train Stable Loss: 0.1141 | Train Balance Loss: 0.0700 | Train Reg Loss: 45.5192 | Val RMSE: 15.1750 | Val MAE: 14.5496 | Val Prop Acc: 0.1897
+Epoch 008 | Train Loss: 180.2478 | Train Y Loss: 180.0154 | Train Prop Loss: 1.7504 | Train Stable Loss: 0.1233 | Train Balance Loss: 0.0674 | Train Reg Loss: 44.3644 | Val RMSE: 11.8478 | Val MAE: 11.0619 | Val Prop Acc: 0.2155
+Epoch 009 | Train Loss: 120.9759 | Train Y Loss: 120.7441 | Train Prop Loss: 1.7487 | Train Stable Loss: 0.1223 | Train Balance Loss: 0.0665 | Train Reg Loss: 44.0504 | Val RMSE: 9.3317 | Val MAE: 8.2872 | Val Prop Acc: 0.2026
+Epoch 010 | Train Loss: 78.2414 | Train Y Loss: 78.0094 | Train Prop Loss: 1.7481 | Train Stable Loss: 0.1253 | Train Balance Loss: 0.0678 | Train Reg Loss: 43.9360 | Val RMSE: 8.3947 | Val MAE: 7.4062 | Val Prop Acc: 0.2063
+Epoch 011 | Train Loss: 50.5886 | Train Y Loss: 50.3577 | Train Prop Loss: 1.7416 | Train Stable Loss: 0.1328 | Train Balance Loss: 0.0688 | Train Reg Loss: 42.8573 | Val RMSE: 5.9283 | Val MAE: 4.7392 | Val Prop Acc: 0.2063
+Epoch 012 | Train Loss: 34.0776 | Train Y Loss: 33.8475 | Train Prop Loss: 1.7491 | Train Stable Loss: 0.1340 | Train Balance Loss: 0.0675 | Train Reg Loss: 41.1033 | Val RMSE: 5.8951 | Val MAE: 4.8868 | Val Prop Acc: 0.1980
+Epoch 013 | Train Loss: 26.4578 | Train Y Loss: 26.2311 | Train Prop Loss: 1.7430 | Train Stable Loss: 0.1221 | Train Balance Loss: 0.0669 | Train Reg Loss: 39.4815 | Val RMSE: 4.7321 | Val MAE: 3.6836 | Val Prop Acc: 0.1980
+Epoch 014 | Train Loss: 22.8346 | Train Y Loss: 22.6084 | Train Prop Loss: 1.7419 | Train Stable Loss: 0.1302 | Train Balance Loss: 0.0713 | Train Reg Loss: 38.2035 | Val RMSE: 4.5288 | Val MAE: 3.6269 | Val Prop Acc: 0.1989
+Epoch 015 | Train Loss: 20.4418 | Train Y Loss: 20.2173 | Train Prop Loss: 1.7388 | Train Stable Loss: 0.1274 | Train Balance Loss: 0.0758 | Train Reg Loss: 37.0695 | Val RMSE: 4.3146 | Val MAE: 3.3320 | Val Prop Acc: 0.2099
+Epoch 016 | Train Loss: 19.2729 | Train Y Loss: 19.0500 | Train Prop Loss: 1.7359 | Train Stable Loss: 0.1206 | Train Balance Loss: 0.0658 | Train Reg Loss: 36.5612 | Val RMSE: 4.2561 | Val MAE: 3.3431 | Val Prop Acc: 0.2044
+Epoch 017 | Train Loss: 19.0458 | Train Y Loss: 18.8247 | Train Prop Loss: 1.7337 | Train Stable Loss: 0.1256 | Train Balance Loss: 0.0651 | Train Reg Loss: 34.4979 | Val RMSE: 4.1489 | Val MAE: 3.2628 | Val Prop Acc: 0.1952
+Epoch 018 | Train Loss: 18.3435 | Train Y Loss: 18.1239 | Train Prop Loss: 1.7302 | Train Stable Loss: 0.1266 | Train Balance Loss: 0.0716 | Train Reg Loss: 33.1664 | Val RMSE: 4.1492 | Val MAE: 3.2709 | Val Prop Acc: 0.1971
+Epoch 019 | Train Loss: 18.8906 | Train Y Loss: 18.6726 | Train Prop Loss: 1.7254 | Train Stable Loss: 0.1261 | Train Balance Loss: 0.0667 | Train Reg Loss: 32.1776 | Val RMSE: 4.1487 | Val MAE: 3.2794 | Val Prop Acc: 0.1731
+Epoch 020 | Train Loss: 18.1204 | Train Y Loss: 17.9045 | Train Prop Loss: 1.7272 | Train Stable Loss: 0.1174 | Train Balance Loss: 0.0686 | Train Reg Loss: 30.7569 | Val RMSE: 4.1844 | Val MAE: 3.2842 | Val Prop Acc: 0.1989
+Epoch 021 | Train Loss: 18.1330 | Train Y Loss: 17.9177 | Train Prop Loss: 1.7231 | Train Stable Loss: 0.1245 | Train Balance Loss: 0.0636 | Train Reg Loss: 29.9869 | Val RMSE: 4.1426 | Val MAE: 3.2957 | Val Prop Acc: 0.1906
+Epoch 022 | Train Loss: 17.8135 | Train Y Loss: 17.5994 | Train Prop Loss: 1.7244 | Train Stable Loss: 0.1175 | Train Balance Loss: 0.0670 | Train Reg Loss: 29.2382 | Val RMSE: 4.1150 | Val MAE: 3.2668 | Val Prop Acc: 0.1878
+Epoch 023 | Train Loss: 17.8872 | Train Y Loss: 17.6753 | Train Prop Loss: 1.7242 | Train Stable Loss: 0.1119 | Train Balance Loss: 0.0679 | Train Reg Loss: 27.5978 | Val RMSE: 4.2269 | Val MAE: 3.3306 | Val Prop Acc: 0.1832
+Epoch 024 | Train Loss: 17.3139 | Train Y Loss: 17.1014 | Train Prop Loss: 1.7232 | Train Stable Loss: 0.1180 | Train Balance Loss: 0.0622 | Train Reg Loss: 27.7539 | Val RMSE: 4.1822 | Val MAE: 3.2946 | Val Prop Acc: 0.1860
+Epoch 025 | Train Loss: 17.3990 | Train Y Loss: 17.1872 | Train Prop Loss: 1.7181 | Train Stable Loss: 0.1212 | Train Balance Loss: 0.0656 | Train Reg Loss: 27.1932 | Val RMSE: 4.2112 | Val MAE: 3.3123 | Val Prop Acc: 0.1805
+Epoch 026 | Train Loss: 16.6331 | Train Y Loss: 16.4228 | Train Prop Loss: 1.7215 | Train Stable Loss: 0.1165 | Train Balance Loss: 0.0660 | Train Reg Loss: 25.8439 | Val RMSE: 4.1998 | Val MAE: 3.3192 | Val Prop Acc: 0.1851
+Epoch 027 | Train Loss: 17.3023 | Train Y Loss: 17.0924 | Train Prop Loss: 1.7157 | Train Stable Loss: 0.1162 | Train Balance Loss: 0.0639 | Train Reg Loss: 26.0021 | Val RMSE: 4.3325 | Val MAE: 3.3917 | Val Prop Acc: 0.1888
+Epoch 028 | Train Loss: 17.1060 | Train Y Loss: 16.8965 | Train Prop Loss: 1.7162 | Train Stable Loss: 0.1200 | Train Balance Loss: 0.0627 | Train Reg Loss: 25.1985 | Val RMSE: 4.2456 | Val MAE: 3.3498 | Val Prop Acc: 0.1971
+Epoch 029 | Train Loss: 17.1060 | Train Y Loss: 16.8973 | Train Prop Loss: 1.7088 | Train Stable Loss: 0.1171 | Train Balance Loss: 0.0612 | Train Reg Loss: 25.5383 | Val RMSE: 4.1932 | Val MAE: 3.2947 | Val Prop Acc: 0.1980
+Epoch 030 | Train Loss: 16.3392 | Train Y Loss: 16.1315 | Train Prop Loss: 1.7120 | Train Stable Loss: 0.1168 | Train Balance Loss: 0.0668 | Train Reg Loss: 24.0868 | Val RMSE: 4.3787 | Val MAE: 3.4132 | Val Prop Acc: 0.1796
+Epoch 031 | Train Loss: 16.6215 | Train Y Loss: 16.4161 | Train Prop Loss: 1.7095 | Train Stable Loss: 0.1113 | Train Balance Loss: 0.0605 | Train Reg Loss: 22.6992 | Val RMSE: 4.2603 | Val MAE: 3.3609 | Val Prop Acc: 0.1685
+Epoch 032 | Train Loss: 16.2575 | Train Y Loss: 16.0515 | Train Prop Loss: 1.7054 | Train Stable Loss: 0.1140 | Train Balance Loss: 0.0667 | Train Reg Loss: 23.4561 | Val RMSE: 4.2225 | Val MAE: 3.3317 | Val Prop Acc: 0.1832
+Epoch 033 | Train Loss: 15.9633 | Train Y Loss: 15.7573 | Train Prop Loss: 1.7069 | Train Stable Loss: 0.1152 | Train Balance Loss: 0.0612 | Train Reg Loss: 23.1624 | Val RMSE: 4.2653 | Val MAE: 3.3899 | Val Prop Acc: 0.1943
+Epoch 034 | Train Loss: 16.1885 | Train Y Loss: 15.9826 | Train Prop Loss: 1.7060 | Train Stable Loss: 0.1159 | Train Balance Loss: 0.0626 | Train Reg Loss: 23.0953 | Val RMSE: 4.3545 | Val MAE: 3.4254 | Val Prop Acc: 0.1786
+Epoch 035 | Train Loss: 16.2767 | Train Y Loss: 16.0712 | Train Prop Loss: 1.7026 | Train Stable Loss: 0.1164 | Train Balance Loss: 0.0623 | Train Reg Loss: 22.9831 | Val RMSE: 4.2129 | Val MAE: 3.3313 | Val Prop Acc: 0.1943
+Epoch 036 | Train Loss: 15.6972 | Train Y Loss: 15.4926 | Train Prop Loss: 1.7045 | Train Stable Loss: 0.1151 | Train Balance Loss: 0.0635 | Train Reg Loss: 22.0298 | Val RMSE: 4.3406 | Val MAE: 3.4444 | Val Prop Acc: 0.1805
+Epoch 037 | Train Loss: 15.8537 | Train Y Loss: 15.6499 | Train Prop Loss: 1.6983 | Train Stable Loss: 0.1142 | Train Balance Loss: 0.0638 | Train Reg Loss: 21.9170 | Val RMSE: 4.3824 | Val MAE: 3.4462 | Val Prop Acc: 0.1851
+Early stopping at epoch 37
+
+Best validation RMSE: 4.114974966409607
+Test RMSE: 4.253980605689822
+Test MAE: 3.3575156675566227
+Test propensity accuracy: 0.20825688073394497
+
+Baseline treatment: D60-120
+Baseline treatment index: 0
+
+Pseudo ITE label shape: torch.Size([5090, 6])
+Pseudo ITE label mean: tensor([ 0.0000,  0.5909, -0.0080, -0.0922, -0.2225,  0.5132])
+Pseudo ITE label std: tensor([ 0.0000, 11.3023, 11.1643, 11.4668, 11.0857, 10.9438])
+Pseudo ITE min: tensor(-40.4859)
+Pseudo ITE max: tensor(42.7607)
+Pseudo ITE overall mean: tensor(0.1303)
+Pseudo ITE overall std: tensor(10.2225)
+
+Using standardized pseudo ITE labels for optimized model
+Scaled pseudo ITE mean: tensor([ 0.0000e+00,  5.2461e-09, -3.7472e-09, -7.1198e-09, -1.8736e-09,
+         8.2439e-09])
+Scaled pseudo ITE std: tensor([0.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000])
+ITE Epoch 001 | Train ITE Loss: 0.8485
+ITE Epoch 002 | Train ITE Loss: 0.8320
+ITE Epoch 003 | Train ITE Loss: 0.8304
+ITE Epoch 004 | Train ITE Loss: 0.8260
+ITE Epoch 005 | Train ITE Loss: 0.8265
+ITE Epoch 006 | Train ITE Loss: 0.8262
+ITE Epoch 007 | Train ITE Loss: 0.8232
+ITE Epoch 008 | Train ITE Loss: 0.8216
+ITE Epoch 009 | Train ITE Loss: 0.8202
+ITE Epoch 010 | Train ITE Loss: 0.8209
+ITE Epoch 011 | Train ITE Loss: 0.8192
+ITE Epoch 012 | Train ITE Loss: 0.8172
+ITE Epoch 013 | Train ITE Loss: 0.8181
+ITE Epoch 014 | Train ITE Loss: 0.8165
+ITE Epoch 015 | Train ITE Loss: 0.8179
+ITE Epoch 016 | Train ITE Loss: 0.8145
+ITE Epoch 017 | Train ITE Loss: 0.8141
+ITE Epoch 018 | Train ITE Loss: 0.8136
+ITE Epoch 019 | Train ITE Loss: 0.8137
+ITE Epoch 020 | Train ITE Loss: 0.8097
+ITE Epoch 021 | Train ITE Loss: 0.8119
+ITE Epoch 022 | Train ITE Loss: 0.8113
+ITE Epoch 023 | Train ITE Loss: 0.8101
+ITE Epoch 024 | Train ITE Loss: 0.8068
+ITE Epoch 025 | Train ITE Loss: 0.8078
+ITE Epoch 026 | Train ITE Loss: 0.8069
+ITE Epoch 027 | Train ITE Loss: 0.8100
+ITE Epoch 028 | Train ITE Loss: 0.8073
+ITE Epoch 029 | Train ITE Loss: 0.8081
+ITE Epoch 030 | Train ITE Loss: 0.8040
+ITE Epoch 031 | Train ITE Loss: 0.8052
+ITE Epoch 032 | Train ITE Loss: 0.8025
+ITE Epoch 033 | Train ITE Loss: 0.8011
+ITE Epoch 034 | Train ITE Loss: 0.8024
+ITE Epoch 035 | Train ITE Loss: 0.7989
+ITE Epoch 036 | Train ITE Loss: 0.7985
+ITE Epoch 037 | Train ITE Loss: 0.7983
+ITE Epoch 038 | Train ITE Loss: 0.7987
+ITE Epoch 039 | Train ITE Loss: 0.7992
+ITE Epoch 040 | Train ITE Loss: 0.7975
+ITE Epoch 041 | Train ITE Loss: 0.7958
+ITE Epoch 042 | Train ITE Loss: 0.7971
+ITE Epoch 043 | Train ITE Loss: 0.7975
+ITE Epoch 044 | Train ITE Loss: 0.7958
+ITE Epoch 045 | Train ITE Loss: 0.7964
+ITE Epoch 046 | Train ITE Loss: 0.7935
+ITE Epoch 047 | Train ITE Loss: 0.7922
+ITE Epoch 048 | Train ITE Loss: 0.7925
+ITE Epoch 049 | Train ITE Loss: 0.7937
+ITE Epoch 050 | Train ITE Loss: 0.7891
+Diffusion Epoch 001 | Train Diffusion Loss: 0.9955
+Diffusion Epoch 002 | Train Diffusion Loss: 0.9211
+Diffusion Epoch 003 | Train Diffusion Loss: 0.8047
+Diffusion Epoch 004 | Train Diffusion Loss: 0.7278
+Diffusion Epoch 005 | Train Diffusion Loss: 0.6628
+Diffusion Epoch 006 | Train Diffusion Loss: 0.6154
+Diffusion Epoch 007 | Train Diffusion Loss: 0.5737
+Diffusion Epoch 008 | Train Diffusion Loss: 0.5483
+Diffusion Epoch 009 | Train Diffusion Loss: 0.5177
+Diffusion Epoch 010 | Train Diffusion Loss: 0.4817
+Diffusion Epoch 011 | Train Diffusion Loss: 0.4681
+Diffusion Epoch 012 | Train Diffusion Loss: 0.4485
+Diffusion Epoch 013 | Train Diffusion Loss: 0.4344
+Diffusion Epoch 014 | Train Diffusion Loss: 0.4223
+Diffusion Epoch 015 | Train Diffusion Loss: 0.4058
+Diffusion Epoch 016 | Train Diffusion Loss: 0.3928
+Diffusion Epoch 017 | Train Diffusion Loss: 0.3820
+Diffusion Epoch 018 | Train Diffusion Loss: 0.3661
+Diffusion Epoch 019 | Train Diffusion Loss: 0.3581
+Diffusion Epoch 020 | Train Diffusion Loss: 0.3436
+Diffusion Epoch 021 | Train Diffusion Loss: 0.3354
+Diffusion Epoch 022 | Train Diffusion Loss: 0.3349
+Diffusion Epoch 023 | Train Diffusion Loss: 0.3186
+Diffusion Epoch 024 | Train Diffusion Loss: 0.3155
+Diffusion Epoch 025 | Train Diffusion Loss: 0.3023
+Diffusion Epoch 026 | Train Diffusion Loss: 0.2953
+Diffusion Epoch 027 | Train Diffusion Loss: 0.2897
+Diffusion Epoch 028 | Train Diffusion Loss: 0.2810
+Diffusion Epoch 029 | Train Diffusion Loss: 0.2748
+Diffusion Epoch 030 | Train Diffusion Loss: 0.2729
+Diffusion Epoch 031 | Train Diffusion Loss: 0.2714
+Diffusion Epoch 032 | Train Diffusion Loss: 0.2575
+Diffusion Epoch 033 | Train Diffusion Loss: 0.2634
+Diffusion Epoch 034 | Train Diffusion Loss: 0.2471
+Diffusion Epoch 035 | Train Diffusion Loss: 0.2441
+Diffusion Epoch 036 | Train Diffusion Loss: 0.2468
+Diffusion Epoch 037 | Train Diffusion Loss: 0.2369
+Diffusion Epoch 038 | Train Diffusion Loss: 0.2343
+Diffusion Epoch 039 | Train Diffusion Loss: 0.2367
+Diffusion Epoch 040 | Train Diffusion Loss: 0.2337
+Diffusion Epoch 041 | Train Diffusion Loss: 0.2347
+Diffusion Epoch 042 | Train Diffusion Loss: 0.2298
+Diffusion Epoch 043 | Train Diffusion Loss: 0.2356
+Diffusion Epoch 044 | Train Diffusion Loss: 0.2340
+Diffusion Epoch 045 | Train Diffusion Loss: 0.2349
+Diffusion Epoch 046 | Train Diffusion Loss: 0.2279
+Diffusion Epoch 047 | Train Diffusion Loss: 0.2282
+Diffusion Epoch 048 | Train Diffusion Loss: 0.2279
+Diffusion Epoch 049 | Train Diffusion Loss: 0.2282
+Diffusion Epoch 050 | Train Diffusion Loss: 0.2304
+Diffusion Epoch 051 | Train Diffusion Loss: 0.2197
+Diffusion Epoch 052 | Train Diffusion Loss: 0.2198
+Diffusion Epoch 053 | Train Diffusion Loss: 0.2239
+Diffusion Epoch 054 | Train Diffusion Loss: 0.2194
+Diffusion Epoch 055 | Train Diffusion Loss: 0.2162
+Diffusion Epoch 056 | Train Diffusion Loss: 0.2266
+Diffusion Epoch 057 | Train Diffusion Loss: 0.2244
+Diffusion Epoch 058 | Train Diffusion Loss: 0.2182
+Diffusion Epoch 059 | Train Diffusion Loss: 0.2241
+Diffusion Epoch 060 | Train Diffusion Loss: 0.2185
+Diffusion Epoch 061 | Train Diffusion Loss: 0.2209
+Diffusion Epoch 062 | Train Diffusion Loss: 0.2215
+Diffusion Epoch 063 | Train Diffusion Loss: 0.2152
+Diffusion Epoch 064 | Train Diffusion Loss: 0.2206
+Diffusion Epoch 065 | Train Diffusion Loss: 0.2232
+Diffusion Epoch 066 | Train Diffusion Loss: 0.2239
+Diffusion Epoch 067 | Train Diffusion Loss: 0.2196
+Diffusion Epoch 068 | Train Diffusion Loss: 0.2206
+Diffusion Epoch 069 | Train Diffusion Loss: 0.2215
+Diffusion Epoch 070 | Train Diffusion Loss: 0.2212
+Diffusion Epoch 071 | Train Diffusion Loss: 0.2201
+Diffusion Epoch 072 | Train Diffusion Loss: 0.2170
+Diffusion Epoch 073 | Train Diffusion Loss: 0.2212
+Diffusion Epoch 074 | Train Diffusion Loss: 0.2181
+Diffusion Epoch 075 | Train Diffusion Loss: 0.2233
+Diffusion Epoch 076 | Train Diffusion Loss: 0.2159
+Diffusion Epoch 077 | Train Diffusion Loss: 0.2170
+Diffusion Epoch 078 | Train Diffusion Loss: 0.2084
+Diffusion Epoch 079 | Train Diffusion Loss: 0.2133
+Diffusion Epoch 080 | Train Diffusion Loss: 0.2147
+Diffusion Epoch 081 | Train Diffusion Loss: 0.2130
+Diffusion Epoch 082 | Train Diffusion Loss: 0.2170
+Diffusion Epoch 083 | Train Diffusion Loss: 0.2215
+Diffusion Epoch 084 | Train Diffusion Loss: 0.2164
+Diffusion Epoch 085 | Train Diffusion Loss: 0.2177
+Diffusion Epoch 086 | Train Diffusion Loss: 0.2161
+Diffusion Epoch 087 | Train Diffusion Loss: 0.2138
+Diffusion Epoch 088 | Train Diffusion Loss: 0.2152
+Diffusion Epoch 089 | Train Diffusion Loss: 0.2153
+Diffusion Epoch 090 | Train Diffusion Loss: 0.2115
+Diffusion Epoch 091 | Train Diffusion Loss: 0.2146
+Diffusion Epoch 092 | Train Diffusion Loss: 0.2137
+Diffusion Epoch 093 | Train Diffusion Loss: 0.2155
+Diffusion early stopping at epoch 93
+
+Best diffusion loss: 0.2083900168977224
+
+Counterfactual inference results:
+Factual prediction shape: torch.Size([1090])
+Treatment-only counterfactual shape: torch.Size([1090, 6])
+Diffusion counterfactual shape: torch.Size([1090, 6])
+
+Factual prediction mean: 27.64560317993164
+Treatment-only CF mean by treatment: tensor([27.4839, 28.1985, 27.4714, 27.3867, 27.3789, 27.9223])
+Diffusion CF mean by treatment: tensor([26.8358, 27.7884, 26.9182, 27.0018, 26.9665, 27.5810])
